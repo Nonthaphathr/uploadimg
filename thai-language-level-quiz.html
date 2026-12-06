@@ -52,7 +52,7 @@ header p{opacity:.75;margin-top:6px}
 .card.done .blank{border-bottom:3px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,white);animation:ans .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes ans{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
 .exp{max-height:0;overflow:hidden;opacity:0;transition:max-height .7s ease,opacity .6s .15s}
-.card.done .exp{max-height:420px;opacity:1}
+.card.done .exp{max-height:760px;opacity:1}
 .exp>div{margin-top:14px;background:#faf8ff;border-radius:14px;padding:12px 14px;font-size:.98rem}
 .exp b.tag{display:inline-block;color:#fff;background:var(--c);border-radius:8px;padding:0 9px;margin-right:6px;font-size:.85rem}
 /* mini ladder */
@@ -60,6 +60,16 @@ header p{opacity:.75;margin-top:6px}
 .mini i{position:absolute;top:-7px;left:var(--p);width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:4px solid var(--c);box-shadow:0 2px 8px #0004;transform:scale(0);transition:transform .5s .3s cubic-bezier(.3,1.8,.5,1)}
 .card.done .mini i{transform:scale(1)}
 .minilab{display:flex;justify-content:space-between;font-size:.68rem;opacity:.6}
+.lt{margin-top:14px;font-weight:700;font-size:.92rem}
+.sl{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:9px;margin:10px 0 4px;outline:0;cursor:pointer;background:linear-gradient(90deg,var(--l1),var(--l2),var(--l3),var(--l4),var(--l5))}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--tc,#7c3aed);box-shadow:0 3px 10px #0005;transition:transform .2s,border-color .3s}
+.sl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--tc,#7c3aed);box-shadow:0 3px 10px #0005}
+.sl:active::-webkit-slider-thumb{transform:scale(1.2)}
+.ver{margin-top:12px;background:#fff;border:2px dashed #ddd6fe;border-radius:14px;padding:12px 14px}
+.vt{display:inline-block;color:#fff;border-radius:8px;padding:0 10px;font-size:.82rem;font-weight:700;transition:background .3s}
+.vs{margin-top:6px;font-size:1.08rem;font-weight:600}
+.vs.swap{animation:swp .45s ease}
+@keyframes swp{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .end{text-align:center;padding:26px;border-radius:20px;background:linear-gradient(135deg,#ede9fe,#ccfbf1);display:none;animation:pop .7s both}
 .end.show{display:block}
 .end h2{font-family:'Mali',sans-serif}
@@ -127,6 +137,19 @@ const Q=[
   e:'“ท่านผู้มีเกียรติ” “ไว้อาลัย” “ผู้วายชนม์” เป็นถ้อยคำที่ใช้ในพิธีกรรมสำคัญ น้ำเสียงเคร่งขรึม จึงเป็นระดับพิธีการ'}
 ];
 Q[8].s='เมื่อวาน[[ฉัน]]ไปงานหนังสือมา เจอเล่มนี้ลดราคา[[ด้วยล่ะ]]';
+// ประโยคเดียวกันปรับเป็นระดับ 1-5 (null = ระดับเดิมของโจทย์)
+const V=[
+ [null,'ขอ[[เชิญ]][[ประธาน]][[กล่าวเปิดงาน]]และ[[วางพวงมาลา]]','ขอเชิญประธาน[[มา]]กล่าวเปิดงานและวางพวงมาลา','[[เชิญ]]ท่านประธาน[[ขึ้นมา]]พูดเปิดงาน แล้ว[[วาง]]พวงมาลา[[นะคะ]]','[[เฮ้ย]] ประธาน[[ขึ้นไป]]พูดเปิดงาน แล้ว[[เอา]]พวงมาลาไปวาง[[เลย]]'],
+ ['ที่ประชุม[[ได้พิจารณาโดยรอบคอบ]]แล้ว[[มีมติเป็นเอกฉันท์]]ให้[[ดำเนินการ]]ตามที่เสนอ[[ทุกประการ]]',null,'คณะกรรมการ[[ดูข้อเสนอ]]แล้ว[[เห็นด้วย]]ให้[[ทำตาม]]ที่เสนอ[[ทั้งหมด]]','กรรมการ[[ดูข้อเสนอแล้ว]] [[โอเค]]ให้[[ทำตามที่เสนอ]][[เลย]]','พวกกรรมการ[[ดูแล้ว]] [[โอเคหมด]] [[ทำตามนั้นเลย]][[ว่ะ]]'],
+ ['[[กระผม]]ขอ[[นำเสนอ]]ท่านผู้มีเกียรติว่า[[การอ่านหนังสือทุกวัน]][[ย่อมช่วยพัฒนา]]ความคิดได้อย่างไร','การ[[อ่านหนังสือเป็นประจำ]][[ส่งผลให้]]ผู้อ่าน[[มีพัฒนาการ]]ด้านความคิด[[ดังจะกล่าวต่อไปนี้]]',null,'[[เดี๋ยว]]ฉันจะ[[เล่าให้ฟัง]]ว่าอ่านหนังสือทุกวัน[[ช่วยให้คิดเก่งขึ้น]]ยังไง[[นะ]]','[[เดี๋ยวกูเล่าให้ฟัง]]ว่า[[อ่านหนังสือทุกวัน]]ทำให้[[หัวแล่น]]ขึ้นยังไง[[วะ]]'],
+ ['[[ขอกราบเรียนถาม]]ท่านว่า[[ท่านประสงค์]]จะ[[รับประทานอาหารกลางวัน]]ด้วยสิ่งใด','[[ขอเรียนถาม]]ว่า[[ท่าน]]จะ[[รับประทาน]]อาหารกลางวันอะไร[[ในวันนี้]]','วันนี้[[คุณ]]จะ[[ทาน]]อะไร[[เป็นอาหารกลางวัน]][[คะ]]','วันนี้[[เธอ]]จะ[[กิน]]อะไรตอนเที่ยง[[เหรอ]] [[ฉัน]]หิวมาก',null],
+ ['[[ขอเรียนให้ทราบว่า]]ผู้สมัคร[[พึง]]ยื่นเอกสารหลักฐานให้ครบถ้วนภายในกำหนด[[มิฉะนั้น]]จะ[[ถือว่าสละสิทธิ์]]',null,'ผู้สมัคร[[ควร]]ส่งเอกสารให้ครบ[[ภายในเวลาที่กำหนด]] [[ถ้าไม่ส่ง]]จะ[[หมดสิทธิ์สมัคร]]','[[ต้อง]]ส่งเอกสารให้ครบ[[ตามเวลา]][[นะ]] [[ไม่งั้น]]จะ[[ไม่ได้สิทธิ์]]','[[ส่งเอกสารให้ครบ]]ก่อนหมดเวลา[[เว้ย]] [[ไม่งั้นอดสมัคร]][[นะ]]'],
+ ['[[ท่านอาจารย์ได้กรุณากำหนด]]ให้ส่งรายงานใน[[วันพรุ่งนี้]] [[โปรดอย่าละเลย]]ที่จะนำมา','[[ครูผู้สอน]][[กำหนดให้ส่งรายงาน]]ใน[[วันพรุ่งนี้]] [[ขอให้นักเรียนนำมาส่ง]][[ตามกำหนด]]','[[ครู]]ให้ส่งรายงาน[[พรุ่งนี้]] [[ขอให้]]ทุกคนเอามาให้ครบ',null,'[[พรุ่งนี้]][[ต้อง]]ส่งรายงาน[[เว้ย]] [[อย่าลืม]]เอามา[[ล่ะ]]'],
+ ['[[ข้าพเจ้าเห็นว่า]]ข้อสอบวันนี้[[ยากยิ่งนัก]] [[ต้องใช้ความคิดอย่างมาก]]','ข้อสอบวันนี้[[มีระดับความยากสูง]] [[ต้องใช้ความคิดมาก]]','ข้อสอบวันนี้[[ค่อนข้างยาก]] [[ต้องใช้ความคิดมาก]]','ข้อสอบวันนี้[[ยากมากเลย]] [[ต้องคิดหนัก]][[เลยล่ะ]]',null],
+ ['[[การศึกษาดูงาน]]ครั้งนี้[[ยังประโยชน์ให้แก่]]นักเรียน[[ได้ประจักษ์]][[การปฏิบัติงานจริง]]และ[[ได้แนวคิดใหม่ ๆ]][[ติดตัว]]กลับมา','[[การศึกษาดูงาน]]ครั้งนี้[[ส่งผลให้]]นักเรียน[[ได้รับทราบ]][[การปฏิบัติงานจริง]]และ[[ได้แนวคิดใหม่ ๆ]][[ไปประยุกต์ใช้]]',null,'[[ไปดูงาน]]ครั้งนี้ทำให้นักเรียน[[ได้เห็นของจริง]]แล้วก็[[ได้ไอเดียใหม่ ๆ]]กลับมา[[ด้วยล่ะ]]','[[ไปดูงาน]]รอบนี้[[ได้เห็นของจริง]] [[ได้ไอเดียเพียบ]][[เลยเพื่อน]]'],
+ ['[[เมื่อวานนี้]][[ข้าพเจ้า]][[ได้ไปเยี่ยมชม]]งานหนังสือ [[พบว่า]]หนังสือเล่มนี้[[จัดจำหน่ายในราคาพิเศษ]]','[[เมื่อวานนี้]][[ข้าพเจ้า]][[ไปงานมหกรรมหนังสือ]] [[พบว่า]]หนังสือเล่มนี้[[ลดราคา]]','[[เมื่อวานนี้]][[ผม]]ไปงานหนังสือ [[พบ]]หนังสือเล่มนี้[[ลดราคา]]',null,'[[เมื่อวาน]][[กู]]ไปงานหนังสือมา [[เจอ]]เล่มนี้ลดราคา[[ด้วยว่ะ]]'],
+ [null,'[[ขอเชิญ]]ผู้เข้าร่วมงาน[[ยืนสงบนิ่ง]][[เพื่อแสดงความอาลัย]]แก่[[ผู้เสียชีวิต]]เป็นเวลาหนึ่งนาที','[[ขอให้ทุกคน]][[ยืนสงบนิ่ง]][[ไว้อาลัย]]ให้[[ผู้เสียชีวิต]]หนึ่งนาที','[[ทุกคน]][[ยืนเงียบ ๆ]][[ไว้อาลัย]]ให้[[คนที่จากไป]]หนึ่งนาที[[นะคะ]]','[[เงียบกันก่อนนะ]] [[ยืนไว้อาลัย]]ให้[[เขา]]หนึ่งนาทีกัน[[เถอะ]]']
+];
 const list=document.getElementById('list');
 let done=0;
 function render(){
@@ -141,9 +164,21 @@ function render(){
       <div class="ask"><span>ประโยคนี้เป็นภาษาระดับ</span><div class="blank"><em>คลิกเพื่อเฉลย</em></div></div>
       <div class="exp"><div>
         <b class="tag">เหตุผล</b>${q.e}
-        <div class="mini" style="--p:${L.p}"><i></i></div>
+        <div class="lt">🎚️ เลื่อนแถบเพื่อดูประโยคเดียวกันในระดับภาษาอื่น</div>
+        <input type="range" class="sl" min="1" max="5" step="1" value="${q.l}">
         <div class="minilab"><span>พิธีการ</span><span>ทางการ</span><span>กึ่งทางการ</span><span>ไม่เป็นทางการ</span><span>กันเอง</span></div>
+        <div class="ver"><span class="vt"></span><div class="vs"></div></div>
       </div></div>`;
+    const sl=d.querySelector('.sl'),vt=d.querySelector('.vt'),vs=d.querySelector('.vs');
+    const show=()=>{
+      const lv=+sl.value,L2=LV[lv];
+      const txt=lv===q.l?q.s:V[i][lv-1];
+      vs.innerHTML=txt.replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>');
+      vs.style.setProperty('--c',L2.c);sl.style.setProperty('--tc',L2.c);
+      vt.textContent=L2.n+(lv===q.l?' · ระดับของโจทย์':'');vt.style.background=L2.c;
+      vs.classList.remove('swap');void vs.offsetWidth;vs.classList.add('swap');
+    };
+    sl.oninput=show;show();
     d.querySelector('.ask').onclick=()=>reveal(d,L);
     list.appendChild(d);
     setTimeout(()=>io.observe(d),50);
