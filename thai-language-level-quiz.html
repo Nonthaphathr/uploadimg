@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz ระดับภาษา ม.ปลาย | ครูนนท์</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --l1:#7c3aed;--l2:#2563eb;--l3:#0d9488;--l4:#f59e0b;--l5:#ef4444;
+  --ink:#1e1b3a;--bg:#f6f4ff;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Sarabun',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;line-height:1.7}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 16s ease-in-out infinite}
+.bg i:nth-child(1){width:360px;height:360px;background:#c4b5fd;top:-80px;left:-80px}
+.bg i:nth-child(2){width:300px;height:300px;background:#99f6e4;top:40%;right:-100px;animation-delay:-5s}
+.bg i:nth-child(3){width:340px;height:340px;background:#fde68a;bottom:-100px;left:20%;animation-delay:-9s}
+@keyframes float{50%{transform:translate(40px,-50px) scale(1.15)}}
+header{text-align:center;padding:42px 18px 10px}
+h1{font-family:'Mali','Sarabun',sans-serif;font-size:clamp(1.7rem,5vw,2.6rem);background:linear-gradient(90deg,var(--l1),var(--l2),var(--l3),var(--l4),var(--l5));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s both}
+header p{opacity:.75;margin-top:6px}
+@keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+.wrap{max-width:820px;margin:0 auto;padding:10px 16px 80px}
+/* ladder */
+.ladder{display:flex;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px #0002;margin:22px 0 8px;animation:pop .9s .15s both}
+.ladder div{flex:1;color:#fff;text-align:center;padding:10px 4px;font-weight:700;font-size:.85rem;position:relative}
+.ladder small{display:block;font-weight:400;font-size:.68rem;opacity:.9}
+.l1{background:var(--l1)}.l2{background:var(--l2)}.l3{background:var(--l3)}.l4{background:var(--l4)}.l5{background:var(--l5)}
+.arrow{display:flex;justify-content:space-between;font-size:.75rem;opacity:.65;margin-bottom:14px}
+.bar{position:sticky;top:0;z-index:5;background:#fffc;backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px #0001;margin-bottom:18px}
+.track{flex:1;height:10px;background:#e5e7eb;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--l1),var(--l3),var(--l4),var(--l5));transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.bar button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.bar button:hover{opacity:.85}
+/* card */
+.card{background:#fff;border-radius:20px;padding:22px 22px 18px;margin-bottom:18px;box-shadow:0 8px 26px #4c1d9515;border-left:7px solid #c4b5fd;opacity:0;transform:translateY(26px);transition:.6s}
+.card.in{opacity:1;transform:none}
+.card.done{border-left-color:var(--c)}
+.no{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:0 12px;font-weight:700;font-size:.85rem;margin-bottom:6px}
+.sent{font-size:1.2rem;font-weight:600}
+.k{background:linear-gradient(var(--c,#a78bfa),var(--c,#a78bfa)) no-repeat 0 100%/0 4px;padding-bottom:2px;transition:background-size .7s ease}
+.card.done .k{background-size:100% 4px}
+.card.done .k:nth-of-type(2){transition-delay:.25s}.card.done .k:nth-of-type(3){transition-delay:.5s}.card.done .k:nth-of-type(4){transition-delay:.75s}
+.ask{display:flex;align-items:flex-end;gap:10px;margin-top:14px;cursor:pointer;user-select:none}
+.ask span{font-size:.9rem;opacity:.7;white-space:nowrap}
+.blank{flex:1;min-height:38px;border-bottom:3px dashed #9ca3af;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.15rem;transition:.3s;border-radius:6px 6px 0 0}
+.blank:hover{background:#f3e8ff;border-color:var(--l1)}
+.blank em{font-style:normal;opacity:.5;font-size:.8rem;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.15}}
+.card.done .blank{border-bottom:3px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,white);animation:ans .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ans{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.exp{max-height:0;overflow:hidden;opacity:0;transition:max-height .7s ease,opacity .6s .15s}
+.card.done .exp{max-height:420px;opacity:1}
+.exp>div{margin-top:14px;background:#faf8ff;border-radius:14px;padding:12px 14px;font-size:.98rem}
+.exp b.tag{display:inline-block;color:#fff;background:var(--c);border-radius:8px;padding:0 9px;margin-right:6px;font-size:.85rem}
+/* mini ladder */
+.mini{position:relative;height:8px;border-radius:9px;margin:12px 0 4px;background:linear-gradient(90deg,var(--l1),var(--l2),var(--l3),var(--l4),var(--l5))}
+.mini i{position:absolute;top:-7px;left:var(--p);width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:4px solid var(--c);box-shadow:0 2px 8px #0004;transform:scale(0);transition:transform .5s .3s cubic-bezier(.3,1.8,.5,1)}
+.card.done .mini i{transform:scale(1)}
+.minilab{display:flex;justify-content:space-between;font-size:.68rem;opacity:.6}
+.end{text-align:center;padding:26px;border-radius:20px;background:linear-gradient(135deg,#ede9fe,#ccfbf1);display:none;animation:pop .7s both}
+.end.show{display:block}
+.end h2{font-family:'Mali',sans-serif}
+footer{text-align:center;font-size:.8rem;opacity:.55;padding-bottom:30px}
+@media(max-width:560px){.ladder div{font-size:.7rem}.ladder small{display:none}.ask span{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header>
+  <h1>🪜 Quiz ระดับภาษา</h1>
+  <p>ระดับ ม.ปลาย · อ่านประโยค แล้วคลิกเส้นประเพื่อเฉลยระดับภาษา</p>
+</header>
+<div class="wrap">
+  <div class="ladder">
+    <div class="l1">พิธีการ<small>สูงสุด</small></div>
+    <div class="l2">ทางการ<small>ราชการ/วิชาการ</small></div>
+    <div class="l3">กึ่งทางการ<small>บรรยาย/บทความ</small></div>
+    <div class="l4">ไม่เป็นทางการ<small>สนทนาทั่วไป</small></div>
+    <div class="l5">กันเอง<small>สนิทสนม</small></div>
+  </div>
+  <div class="arrow"><span>◀ สุภาพ เคร่งครัด</span><span>ผ่อนคลาย สนิท ▶</span></div>
+
+  <div class="bar">
+    <div style="font-weight:700" id="cnt">0/10</div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <button id="all">เฉลยทั้งหมด</button>
+    <button id="reset" style="background:#6b7280">เริ่มใหม่</button>
+  </div>
+
+  <div id="list"></div>
+  <div class="end" id="end"><h2>🎉 ครบ 10 ข้อแล้ว!</h2><p>ลองสังเกตคำขีดเส้นใต้ แล้วสร้างประโยคระดับต่าง ๆ ของตัวเองดูนะ</p></div>
+</div>
+<footer>จัดทำโดย ครูนนท์ · โรงเรียนกระดุมทองวิทยา</footer>
+
+<script>
+// [[...]] = คำสำคัญที่จะถูกขีดเส้นใต้ตอนเฉลย
+const LV={
+  1:{n:'ระดับพิธีการ',c:'#7c3aed',p:'10%'},
+  2:{n:'ระดับทางการ',c:'#2563eb',p:'30%'},
+  3:{n:'ระดับกึ่งทางการ',c:'#0d9488',p:'50%'},
+  4:{n:'ระดับไม่เป็นทางการ',c:'#f59e0b',p:'70%'},
+  5:{n:'ระดับกันเอง',c:'#ef4444',p:'90%'}
+};
+const Q=[
+ {s:'ขอ[[เรียนเชิญ]][[ประธานในพิธี]]กล่าวเปิดงานและ[[วางพวงมาลาถวายราชสักการะ]]',l:1,
+  e:'ใช้ราชาศัพท์และคำที่ใช้ในพิธีสำคัญ เช่น “ถวายราชสักการะ” “ประธานในพิธี” รูปประโยคเคร่งครัดและเป็นแบบแผนที่สุด ใช้ในพิธีเปิดงานสำคัญหรือพิธีหลวง'},
+ {s:'คณะกรรมการได้พิจารณาข้อเสนอแล้ว[[มีมติเห็นชอบ]]ให้[[ดำเนินการ]]ตามที่เสนอ[[ทุกประการ]]',l:2,
+  e:'คำว่า “มีมติ” “เห็นชอบ” “ดำเนินการ” “ทุกประการ” เป็นถ้อยคำแบบหนังสือราชการ/รายงานการประชุม กระชับ สุภาพ ตรงประเด็น ไม่ใช้ราชาศัพท์'},
+ {s:'วันนี้[[ผม]]จะ[[มาเล่าให้ฟัง]]ว่าการอ่านหนังสือทุกวัน[[ช่วยพัฒนา]]ความคิดได้อย่างไร',l:3,
+  e:'เป็นภาษาของการบรรยายหรือเขียนบทความทั่วไป ใช้สรรพนาม “ผม” ได้ สุภาพแต่ไม่แข็งทื่อเท่าภาษาราชการ จึงเป็นระดับกึ่งทางการ'},
+ {s:'เฮ้ย ข้าวเที่ยงวันนี้[[แก]]จะกินอะไร[[วะ]] [[ฉัน]]หิวจะแย่แล้ว',l:5,
+  e:'คำอุทาน “เฮ้ย” สรรพนาม “แก” และคำลงท้าย “วะ” ใช้ระหว่างเพื่อนสนิทเท่านั้น ถ้าพูดกับผู้ใหญ่หรือคนไม่สนิทถือว่าไม่สุภาพ'},
+ {s:'ผู้สมัคร[[ต้อง]]ยื่นเอกสารหลักฐาน[[ให้ครบถ้วน]]ภายในกำหนด[[มิฉะนั้น]]จะ[[ถือว่าสละสิทธิ์]]',l:2,
+  e:'คำเชื่อม “มิฉะนั้น” และสำนวน “ถือว่าสละสิทธิ์” เป็นถ้อยคำในประกาศ/ระเบียบทางราชการ ชัดเจน รัดกุม จึงเป็นระดับทางการ'},
+ {s:'พรุ่งนี้ครูให้ส่งรายงาน[[นะคะ]] [[อย่าลืม]]เอามาด้วย[[นะ]]',l:4,
+  e:'คำลงท้าย “นะคะ/นะ” และ “อย่าลืม” เป็นภาษาสนทนาทั่วไป สุภาพพอสมควรแต่ไม่เป็นแบบแผน ใช้พูดกันในชีวิตประจำวัน'},
+ {s:'ข้อสอบวันนี้[[โหดฉิบ]] เล่นเอา[[สมองไหล]]เลย[[เพื่อน]]',l:5,
+  e:'คำสแลงและคำหยาบเล็กน้อย “โหดฉิบ” “สมองไหล” พร้อมเรียกคู่สนทนาว่า “เพื่อน” แสดงความสนิทสนมสูง จึงเป็นภาษาระดับกันเอง'},
+ {s:'การไป[[ศึกษาดูงาน]]ครั้งนี้ทำให้นักเรียนได้เห็น[[การทำงานจริง]]และได้[[แนวคิดใหม่ ๆ]]กลับมา',l:3,
+  e:'เป็นภาษาเขียนเชิงเล่าเรื่อง/สารคดี ใช้คำสุภาพ ชัดเจน แต่ไม่มีคำแบบแผนเฉพาะอย่างราชการ จึงอยู่ระดับกึ่งทางการ'},
+ {s:'เมื่อวาน[[ฉัน]]ไปงานหนังสือมา เจอเล่มนี้ลดราคา[[ด้วย[[ล่ะ]]]]',l:4,
+  e:'ใช้สรรพนาม “ฉัน” และคำลงท้าย “ล่ะ” ผสมกับคำทั่วไป ไม่มีคำหยาบหรือสแลง เป็นภาษาพูดในชีวิตประจำวัน'},
+ {s:'ข้าพเจ้าขอเชิญ[[ท่านผู้มีเกียรติ]]ร่วมกัน[[ยืนไว้อาลัย]]แด่[[ผู้วายชนม์]]เป็นเวลาหนึ่งนาที',l:1,
+  e:'“ท่านผู้มีเกียรติ” “ไว้อาลัย” “ผู้วายชนม์” เป็นถ้อยคำที่ใช้ในพิธีกรรมสำคัญ น้ำเสียงเคร่งขรึม จึงเป็นระดับพิธีการ'}
+];
+Q[8].s='เมื่อวาน[[ฉัน]]ไปงานหนังสือมา เจอเล่มนี้ลดราคา[[ด้วยล่ะ]]';
+const list=document.getElementById('list');
+let done=0;
+function render(){
+  list.innerHTML='';done=0;upd();
+  Q.forEach((q,i)=>{
+    const L=LV[q.l];
+    const html=q.s.replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>');
+    const d=document.createElement('div');
+    d.className='card';d.style.setProperty('--c',L.c);
+    d.innerHTML=`<span class="no">ข้อ ${i+1}</span>
+      <div class="sent">${html}</div>
+      <div class="ask"><span>ประโยคนี้เป็นภาษาระดับ</span><div class="blank"><em>คลิกเพื่อเฉลย</em></div></div>
+      <div class="exp"><div>
+        <b class="tag">เหตุผล</b>${q.e}
+        <div class="mini" style="--p:${L.p}"><i></i></div>
+        <div class="minilab"><span>พิธีการ</span><span>ทางการ</span><span>กึ่งทางการ</span><span>ไม่เป็นทางการ</span><span>กันเอง</span></div>
+      </div></div>`;
+    d.querySelector('.ask').onclick=()=>reveal(d,L);
+    list.appendChild(d);
+    setTimeout(()=>io.observe(d),50);
+  });
+}
+function reveal(d,L){
+  if(d.classList.contains('done'))return;
+  d.querySelector('.blank').textContent=L.n;
+  d.classList.add('done');done++;upd();
+}
+function upd(){
+  document.getElementById('cnt').textContent=done+'/10';
+  document.getElementById('fill').style.width=done*10+'%';
+  document.getElementById('end').classList.toggle('show',done===10);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.getElementById('all').onclick=()=>{
+  [...list.children].forEach((d,i)=>setTimeout(()=>reveal(d,LV[Q[i].l]),i*150));
+};
+document.getElementById('reset').onclick=()=>{render();window.scrollTo({top:0,behavior:'smooth'})};
+render();
+</script>
+</body>
+</html>
