@@ -1,0 +1,56 @@
+ชุดไฟล์เสียงประกอบ 12 ไฟล์ (MP3, 44.1 kHz, Stereo, 192 kbps)
+รวบรวม ตัดแต่ง และผสมจากแหล่งเสียงฟรีที่อนุญาตให้ใช้งานได้โดยไม่ต้องล็อกอิน (CC0 / CC BY / CC BY-SA 3.0 / Mixkit Free License)
+
+=== แหล่งที่มาและใบอนุญาต ===
+
+[Freesound.org - CC0 (Public Domain)]
+- Anvil - Lokomo 125 kg - Hammer on 6mm steel 1 time short by o_ciz
+  https://freesound.org/s/386130/
+- traditional stamp.wav by I.fekry
+  https://freesound.org/s/470710/
+- Bricks/Stones/Rocks/Gravel Falling by iwanPlays
+  https://freesound.org/s/567249/
+- Forge - Coal burning with fan on short by ldezem
+  https://freesound.org/s/386149/
+- Steel - Hot steel burning wood by ldezem
+  https://freesound.org/s/386220/
+- Crackling Flames (loop) by marb7e
+  https://freesound.org/s/813328/
+- Woodblock-soft.wav by hollandm
+  https://freesound.org/s/692828/
+
+[Freesound.org - CC BY (ต้องระบุเครดิตเมื่อนำไปเผยแพร่)]
+- Gong Hit by GowlerMusic (CC BY 4.0)
+  https://freesound.org/s/266566/
+- UI Click Soft Wood V04 by heyheytheree (CC BY 4.0)
+  https://freesound.org/s/885316/
+- MUSCTnprc-Blue Snowball Microphone, CU_Xylophone, Thai, Teakwood, Short, Comical Tune by designerschoice (CC BY 4.0)
+  https://freesound.org/s/824978/
+
+[Wikimedia Commons - CC BY-SA 3.0 (ต้องระบุเครดิต และงานดัดแปลงที่เผยแพร่ใช้ใบอนุญาตเดียวกัน)]
+- Thai classical music scale.ogg (ranat ek) by Paul_012
+  https://commons.wikimedia.org/wiki/File:Thai_classical_music_scale.ogg
+
+[Mixkit.co - Mixkit Sound Effects Free License (ใช้ฟรี ไม่ต้องระบุเครดิต)]
+- Fire swoosh burning (#1328): https://assets.mixkit.co/active_storage/sfx/1328/1328-preview.mp3
+- Short fire whoosh (#1345): https://assets.mixkit.co/active_storage/sfx/1345/1345-preview.mp3
+- Big fire flame burning (#1331): https://assets.mixkit.co/active_storage/sfx/1331/1331-preview.mp3
+- Relaxing bell chime (#3109): https://assets.mixkit.co/active_storage/sfx/3109/3109-preview.mp3
+- Winning chimes (#2015): https://assets.mixkit.co/active_storage/sfx/2015/2015-preview.mp3
+- Magical stone slide (#1528): https://assets.mixkit.co/active_storage/sfx/1528/1528-preview.mp3
+- Metal tool drop (#835): https://assets.mixkit.co/active_storage/sfx/835/835-preview.mp3
+- Drum deep impact (#563): https://assets.mixkit.co/active_storage/sfx/563/563-preview.mp3
+
+=== สรุปองค์ประกอบแต่ละไฟล์ ===
+1. hammer.mp3 (1.0s) - เสียงค้อนตีทั่ง (o_ciz CC0) + สะเก็ดเหล็กเผาร้อนบางๆ (ldezem CC0)
+2. stamp.mp3 (1.0s) - เสียงประทับตราปรับทุ้มต่ำ (I.fekry CC0) + เสียงระฆัง/ไชม์นุ่มๆ (Mixkit #3109)
+3. launch.mp3 (1.5s) - เสียงไฟพุ่งขึ้นปรับระดับเสียงสูงขึ้น (Mixkit #1328 + #1345)
+4. correct.mp3 (1.5s) - เสียงระนาดเอกไทยไล่ระดับขึ้นจริง (Paul_012 CC BY-SA 3.0) + ประกายเสียงนุ่ม (Mixkit #3109)
+5. wrong.mp3 (1.0s) - เสียงหินกลิ้ง/ร้าวเบาๆ (iwanPlays CC0) + เสียงทุ้มต่ำไม่น่ากลัว (Mixkit #563)
+6. wall_complete.mp3 (4.0s) - เสียงแผ่นหินเลื่อนปิดครืนๆ (Mixkit #1528) + ฆ้องใหญ่ (GowlerMusic CC BY 4.0) + ระนาดเอกไทย (Paul_012 CC BY-SA 3.0) + เสียงไชม์ (Mixkit #3109)
+7. word_drop.mp3 (1.0s) - เสียงโลหะชิ้นเล็กตกกระทบ (Mixkit #835) + เสียงเหล็กเผาร้อนและไฟลุกพรึ่บ (ldezem CC0 + Mixkit #1331)
+8. click.mp3 (0.3s) - เสียงคลิกไม้สั้นนุ่มๆ สำหรับ UI เกม (heyheytheree CC BY 4.0)
+9. stage_start.mp3 (2.0s) - เสียงฆ้องใหญ่ (GowlerMusic CC BY 4.0) + กลองทุ้ม 2 จังหวะ (Mixkit #563)
+10. countdown.mp3 (1.0s) - เสียงเคาะไม้สั้นนุ่ม 1 ครั้ง/ไฟล์ (hollandm CC0)
+11. result.mp3 (4.0s) - ผสมผสานจากเครื่องดนตรีจริง: ระนาดไม้สักไทย (designerschoice CC BY 4.0) + ระนาดเอกไทย (Paul_012 CC BY-SA 3.0) + กลอง (Mixkit #563) + เสียงไชม์ใส (Mixkit #2015) + ฆ้อง (GowlerMusic CC BY 4.0)
+12. furnace_loop.mp3 (15.0s, วนซ้ำไร้รอยต่อ) - เตาหลอมถ่านและพัดลมเป่าเตา (ldezem CC0) + เปลวไฟปะทุ (marb7e CC0) + เหล็กร้อน (ldezem CC0) ทำ crossfade หัว-ท้าย
